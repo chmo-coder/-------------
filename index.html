@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рыбалка — Лови рыбку!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="hud">
+      <div class="hud-left">
+        <div class="brand">
+          <span class="brand-icon">🎣</span>
+          <span class="brand-name">Рыбалка</span>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="stat-pill" id="timer-pill" aria-live="polite">
+          <span class="stat-label">Время</span>
+          <span class="stat-value" id="timer">60</span>
+          <span class="stat-unit">с</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="stat-pill score-pill" aria-live="polite">
+          <span class="stat-label">Очки</span>
+          <span class="stat-value" id="score">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-wrap">
+      <canvas id="game" width="960" height="600" aria-label="Игровое поле: ловите рыбок удочкой" role="img"></canvas>
+
+      <!-- Start overlay -->
+      <div class="overlay" id="overlay-start">
+        <div class="card">
+          <p class="card-tag">Аркадная рыбалка</p>
+          <h1 class="card-title">Лови <span class="accent">рыбку!</span></h1>
+          <p class="card-lead">Управляй удочкой, ловите ярких рыбок и избегай скелетов.</p>
+          <div class="rules">
+            <div class="rule">
+              <img src="assets/fish_orange.png" alt="" class="rule-icon">
+              <div>
+                <div class="rule-title">Обычная рыбка</div>
+                <div class="rule-points good">+200 очков</div>
+              </div>
+            </div>
+            <div class="rule">
+              <img src="assets/fish_red_skeleton.png" alt="" class="rule-icon">
+              <div>
+                <div class="rule-title">Скелет рыбы</div>
+                <div class="rule-points bad">−200 очков</div>
+              </div>
+            </div>
+          </div>
+          <div class="rules-note">
+            <span class="note-icon">⏱</span>
+            <span>На раунд даётся <strong>60 секунд</strong>. Наводи крючок мышкой на рыбку, чтобы поймать её.</span>
+          </div>
+          <button class="btn-primary" id="btn-start">
+            <span>Играть</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- End overlay -->
+      <div class="overlay hidden" id="overlay-end">
+        <div class="card card-result">
+          <p class="card-tag">Раунд окончен</p>
+          <h2 class="card-title">Ваш результат</h2>
+          <div class="score-big">
+            <span class="score-big-value" id="final-score">0</span>
+            <span class="score-big-label">очков</span>
+          </div>
+          <div class="stars" id="stars" aria-label="Звёзды">
+            <div class="star" data-star="1">
+              <svg viewBox="0 0 24 24" class="star-icon" aria-hidden="true"><path d="M12 3.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 18.57 6.1 21.68l1.13-6.58L2.45 10.44l6.6-.96L12 3.5z"/></svg>
+            </div>
+            <div class="star" data-star="2">
+              <svg viewBox="0 0 24 24" class="star-icon" aria-hidden="true"><path d="M12 3.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 18.57 6.1 21.68l1.13-6.58L2.45 10.44l6.6-.96L12 3.5z"/></svg>
+            </div>
+            <div class="star" data-star="3">
+              <svg viewBox="0 0 24 24" class="star-icon" aria-hidden="true"><path d="M12 3.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 18.57 6.1 21.68l1.13-6.58L2.45 10.44l6.6-.96L12 3.5z"/></svg>
+            </div>
+          </div>
+          <p class="stars-caption" id="stars-caption"></p>
+          <div class="stats-row">
+            <div class="stats-item">
+              <div class="stats-num good" id="stat-caught">0</div>
+              <div class="stats-label">Рыбок поймано</div>
+            </div>
+            <div class="stats-item">
+              <div class="stats-num bad" id="stat-skeletons">0</div>
+              <div class="stats-label">Скелетов поймано</div>
+            </div>
+          </div>
+          <div class="thresholds">
+            <span class="th"><span class="th-star">★</span> 1000</span>
+            <span class="th"><span class="th-star">★</span> 1600</span>
+            <span class="th"><span class="th-star">★</span> 2200</span>
+          </div>
+          <button class="btn-primary" id="btn-restart">
+            <span>Сыграть ещё</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4v5h.582m14.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-13.357 2m13.357-2H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer-hint">
+      <span class="hint-desktop">Двигайте мышью, чтобы навести удочку. Кликните, чтобы забросить крючок.</span>
+      <span class="hint-touch">Ведите пальцем, чтобы навести удочку. Коснитесь, чтобы забросить крючок.</span>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
